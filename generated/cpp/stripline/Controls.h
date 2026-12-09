@@ -96,5 +96,7 @@ namespace msg
     inline constexpr std::string_view trackCommand = "trackCommand";
     inline constexpr std::string_view transportCommand = "transportCommand";
     inline constexpr std::string_view watchTransport = "watchTransport";
+    inline constexpr std::string_view setBypass = "setBypass";
+    inline constexpr std::string_view bypassState = "bypassState";
 } // namespace msg
 } // namespace stripline::protocol

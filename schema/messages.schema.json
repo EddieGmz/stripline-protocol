@@ -72,6 +72,12 @@
     },
     {
       "$ref": "#/$defs/WatchTransport"
+    },
+    {
+      "$ref": "#/$defs/SetBypass"
+    },
+    {
+      "$ref": "#/$defs/BypassState"
     }
   ],
   "$defs": {
@@ -240,6 +246,10 @@
               "type": "null"
             }
           ]
+        },
+        "bypassed": {
+          "type": "boolean",
+          "description": "The hosted plugin is bypassed (setBypass). Absent from bridges that don't support it."
         },
         "profileId": {
           "type": [
@@ -889,6 +899,48 @@
       "properties": {
         "type": {
           "const": "watchTransport"
+        },
+        "instanceId": {
+          "$ref": "#/$defs/InstanceId"
+        },
+        "on": {
+          "type": "boolean"
+        }
+      }
+    },
+    "SetBypass": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "console → bridge: bypass the hosted plugin (on) or process again (off). Audio passes through delayed by the plugin's latency, so the host's latency compensation holds, with a short crossfade either way. Not saved with the project: a bridge starts processing. The bridge answers with bypassState.",
+      "required": [
+        "type",
+        "instanceId",
+        "on"
+      ],
+      "properties": {
+        "type": {
+          "const": "setBypass"
+        },
+        "instanceId": {
+          "$ref": "#/$defs/InstanceId"
+        },
+        "on": {
+          "type": "boolean"
+        }
+      }
+    },
+    "BypassState": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "bridge → console: the hosted plugin's bypass changed (or a setBypass was received).",
+      "required": [
+        "type",
+        "instanceId",
+        "on"
+      ],
+      "properties": {
+        "type": {
+          "const": "bypassState"
         },
         "instanceId": {
           "$ref": "#/$defs/InstanceId"

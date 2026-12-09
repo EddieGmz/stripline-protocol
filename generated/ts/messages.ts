@@ -26,7 +26,9 @@ export type StriplineMessage =
   | Transport
   | TrackCommand
   | TransportCommand
-  | WatchTransport;
+  | WatchTransport
+  | SetBypass
+  | BypassState;
 /**
  * Random id a bridge instance creates once and stores in its state, so it survives project reloads. Regenerated when a duplicated track brings a copy.
  */
@@ -47,6 +49,10 @@ export interface Hello {
   hostPid?: number;
   track: Track;
   plugin?: HostedPlugin | null;
+  /**
+   * The hosted plugin is bypassed (setBypass). Absent from bridges that don't support it.
+   */
+  bypassed?: boolean;
   profileId?: string | null;
   /**
    * Controls the active profile maps to a parameter that exists: shared control ids and 'x.<extra id>'. Others are greyed out.
@@ -337,6 +343,22 @@ export interface TransportCommand {
  */
 export interface WatchTransport {
   type: 'watchTransport';
+  instanceId: InstanceId;
+  on: boolean;
+}
+/**
+ * console → bridge: bypass the hosted plugin (on) or process again (off). Audio passes through delayed by the plugin's latency, so the host's latency compensation holds, with a short crossfade either way. Not saved with the project: a bridge starts processing. The bridge answers with bypassState.
+ */
+export interface SetBypass {
+  type: 'setBypass';
+  instanceId: InstanceId;
+  on: boolean;
+}
+/**
+ * bridge → console: the hosted plugin's bypass changed (or a setBypass was received).
+ */
+export interface BypassState {
+  type: 'bypassState';
   instanceId: InstanceId;
   on: boolean;
 }
